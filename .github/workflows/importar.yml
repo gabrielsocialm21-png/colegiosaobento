@@ -1,0 +1,20 @@
+name: importar-site
+on: push
+permissions:
+  contents: write
+jobs:
+  importar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Baixar e extrair os arquivos do site
+        run: |
+          curl -sSL -o site.zip "https://at.adobe.com/kiEqgmmtgNyYXihY"
+          unzip -o site.zip -d .
+          rm site.zip
+          git rm -q .github/workflows/importar.yml
+          git config user.name "YAMB"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          git commit -m "Link na bio do Colégio São Bento"
+          git push
