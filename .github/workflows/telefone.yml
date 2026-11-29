@@ -1,0 +1,18 @@
+name: trocar-telefone
+on: push
+permissions:
+  contents: write
+jobs:
+  trocar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Trocar telefone
+        run: |
+          sed -i 's/5579991348883/5579981343883/g; s/(79) 99134-8883/(79) 98134-8883/g' index.html
+          git rm -q .github/workflows/telefone.yml
+          git config user.name "YAMB"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          git commit -m "Telefone: (79) 98134-8883"
+          git push
